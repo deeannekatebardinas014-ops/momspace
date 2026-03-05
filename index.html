@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MomSpace - Connect & Share</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        mom: {
+                            50: '#fdf8f6',
+                            100: '#f9ebe6',
+                            200: '#f3d5cb',
+                            300: '#e8b4a3',
+                            400: '#d98a73',
+                            500: '#c96a4f',
+                            600: '#b5523a',
+                            700: '#964230',
+                            800: '#7d382d',
+                            900: '#653228',
+                        },
+                        sage: {
+                            50: '#f6f7f6',
+                            100: '#e3e7e3',
+                            500: '#6b8e6b',
+                            600: '#5a7a5a',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'bounce-soft': 'bounceSoft 2s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        bounceSoft: {
+                            '0%, 100%': { transform: 'translateY(-5%)' },
+                            '50%': { transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #c96a4f 0%, #d98a73 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .post-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .post-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .like-anim {
+            animation: likeBounce 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes likeBounce {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+        .comment-slide {
+            animation: slideDown 0.3s ease-out;
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-mom-50 text-gray-800 font-sans antialiased">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-effect border-b border-mom-200 shadow-sm">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    <div class="w-10 h-10 bg-gradient-to-br from-mom-400 to-mom-600 rounded-full flex items-center justify-center text-white shadow-lg">
+                        <i class="fas fa-heart text-lg"></i>
+                    </div>
+                    <span class="font-serif text-2xl font-bold text-mom-800 tracking-tight">MomSpace</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button class="p-2 rounded-full hover:bg-mom-100 transition-colors relative">
+                        <i class="fas fa-bell text-mom-600 text-xl"></i>
+                        <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
+                    </button>
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-r from-sage-500 to-mom-400 p-0.5 cursor-pointer hover:scale-105 transition-transform">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=CurrentUser&backgroundColor=c0aede" alt="Profile" class="w-full h-full rounded-full bg-white">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-2xl mx-auto pt-20 pb-24 px-4 sm:px-6">
+        
+        <!-- Welcome Banner -->
+        <div class="mb-6 bg-gradient-to-r from-mom-100 to-sage-100 rounded-2xl p-6 shadow-sm border border-mom-200 animate-slide-up">
+            <h1 class="font-serif text-2xl font-bold text-mom-800 mb-1">Good evening, Sarah! 🌙</h1>
+            <p class="text-mom-600">Share your motherhood journey with thousands of moms today.</p>
+        </div>
+
+        <!-- Create Post -->
+        <div class="bg-white rounded-2xl shadow-sm border border-mom-100 p-4 mb-6 sticky top-20 z-40">
+            <div class="flex gap-3">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=CurrentUser&backgroundColor=c0aede" class="w-10 h-10 rounded-full bg-mom-100">
+                <div class="flex-1">
+                    <textarea id="postInput" rows="2" placeholder="What's on your mind, mama?" 
+                        class="w-full bg-gray-50 rounded-xl px-4 py-3 resize-none focus:outline-none focus:ring-2 focus:ring-mom-300 focus:bg-white transition-all text-gray-700 placeholder-gray-400"></textarea>
+                    <div class="flex justify-between items-center mt-3">
+                        <div class="flex gap-2">
+                            <button class="p-2 text-mom-500 hover:bg-mom-50 rounded-lg transition-colors" title="Add Photo">
+                                <i class="fas fa-image"></i>
+                            </button>
+                            <button class="p-2 text-mom-500 hover:bg-mom-50 rounded-lg transition-colors" title="Add Feeling">
+                                <i class="fas fa-smile"></i>
+                            </button>
+                            <button class="p-2 text-mom-500 hover:bg-mom-50 rounded-lg transition-colors" title="Add Location">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </button>
+                        </div>
+                        <button onclick="createPost()" class="bg-mom-500 hover:bg-mom-600 text-white px-6 py-2 rounded-full font-semibold shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed" id="postBtn">
+                            Post
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex gap-2 mb-6 overflow-x-auto hide-scrollbar pb-2">
+            <button class="px-4 py-2 bg-mom-500 text-white rounded-full text-sm font-semibold shadow-md whitespace-nowrap">
+                <i class="fas fa-fire mr-1"></i> Trending
+            </button>
+            <button class="px-4 py-2 bg-white text-mom-600 border border-mom-200 rounded-full text-sm font-semibold hover:bg-mom-50 transition-colors whitespace-nowrap">
+                <i class="fas fa-clock mr-1"></i> Recent
+            </button>
+            <button class="px-4 py-2 bg-white text-mom-600 border border-mom-200 rounded-full text-sm font-semibold hover:bg-mom-50 transition-colors whitespace-nowrap">
+                <i class="fas fa-users mr-1"></i> Following
+            </button>
+            <button class="px-4 py-2 bg-white text-mom-600 border border-mom-200 rounded-full text-sm font-semibold hover:bg-mom-50 transition-colors whitespace-nowrap">
+                <i class="fas fa-star mr-1"></i> Favorites
+            </button>
+        </div>
+
+        <!-- Posts Feed -->
+        <div id="postsContainer" class="space-y-4">
+            <!-- Posts will be injected here -->
+        </div>
+
+        <!-- Loading State -->
+        <div class="text-center py-8 text-mom-400">
+            <i class="fas fa-circle-notch fa-spin text-2xl"></i>
+            <p class="mt-2 text-sm">Loading more posts...</p>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="fixed bottom-0 w-full bg-white border-t border-mom-200 shadow-lg md:hidden z-50">
+        <div class="flex justify-around items-center h-16">
+            <button class="p-3 text-mom-500 flex flex-col items-center gap-1">
+                <i class="fas fa-home text-xl"></i>
+                <span class="text-xs font-medium">Home</span>
+            </button>
+            <button class="p-3 text-gray-400 hover:text-mom-500 flex flex-col items-center gap-1">
+                <i class="fas fa-search text-xl"></i>
+                <span class="text-xs font-medium">Search</span>
+            </button>
+            <button class="p-3 text-gray-400 hover:text-mom-500 flex flex-col items-center gap-1 relative">
+                <i class="fas fa-comment-dots text-xl"></i>
+                <span class="text-xs font-medium">Messages</span>
+                <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
+            </button>
+            <button class="p-3 text-gray-400 hover:text-mom-500 flex flex-col items-center gap-1">
+                <i class="fas fa-user text-xl"></i>
+                <span class="text-xs font-medium">Profile</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-20 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-6 py-3 rounded-full shadow-2xl opacity-0 transition-opacity duration-300 pointer-events-none z-50 flex items-center gap-2">
+        <i class="fas fa-check-circle text-green-400"></i>
+        <span id="toastMessage">Action completed!</span>
+    </div>
+
+    <script>
+        // Sample Data
+        const currentUser = {
+            name: "Sarah Johnson",
+            handle: "@sarahj",
+            avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=CurrentUser&backgroundColor=c0aede"
+        };
+
+        let posts = [
+            {
+                id: 1,
+                author: "Emma Williams",
+                handle: "@emmaw",
+                avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Emma&backgroundColor=ffdfbf",
+                content: "Just survived the toddler meltdown of the century at the grocery store. The cashier gave me that 'bless your heart' look. Solidarity to all moms having tough days! 💪 #MomLife #ToddlerMom",
+                image: null,
+                timestamp: "2 hours ago",
+                likes: 24,
+                liked: false,
+                comments: [
+                    { author: "Lisa Chen", content: "We've all been there! You're doing great ❤️", time: "1 hour ago" },
+                    { author: "Maria Garcia", content: "The grocery store meltdowns are the worst. Sending hugs!", time: "45 min ago" }
+                ],
+                shares: 3
+            },
+            {
+                id: 2,
+                author: "Jessica Park",
+                handle: "@jesspark",
+                avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Jessica&backgroundColor=b6e3f4",
+                content: "Homemade baby food prep Sunday! 🥕🍎 Made 3 different purees and froze them in these cute silicone trays. Meal prep game strong! Who else batch cooks for their little ones?",
+                image: "https://images.unsplash.com/photo-1544367563-12123d8965cd?w=600&h=400&fit=crop",
+                timestamp: "4 hours ago",
+                likes: 56,
+                liked: true,
+                comments: [
+                    { author: "Amy Thompson", content: "Love those trays! Where did you get them?", time: "3 hours ago" }
+                ],
+                shares: 12
+            },
+            {
+                id: 3,
+                author: "Rachel Green",
+                handle: "@rachelg",
+                avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Rachel&backgroundColor=ffdfbf",
+                content: "First day of kindergarten tomorrow. I'm not crying, you're crying. 😭 How do they grow up so fast? Any tips for handling the first day drop-off without becoming a sobbing mess in front of the teacher?",
+                timestamp: "5 hours ago",
+                likes: 89,
+                liked: false,
+                comments: [
+                    { author: "Monica Bing", content: "Take sunglasses! 😎", time: "4 hours ago" },
+                    { author: "Phoebe Buffay", content: "It's harder for us than them, I promise! 💕", time: "4 hours ago" },
+                    { author: "Ross Geller", content: "Bring tissues. Lots of tissues.", time: "3 hours ago" }
+                ],
+                shares: 8
+            },
+            {
+                id: 4,
+                author: "Nicole Adams",
+                handle: "@nicolea",
+                avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Nicole&backgroundColor=c0aede",
+                content: "Unpopular opinion: I love the newborn stage. Yes, I'm exhausted. Yes, I haven't showered in 2 days. But these tiny snuggles are everything. 🥺❤️",
+                timestamp: "6 hours ago",
+                likes: 134,
+                liked: false,
+                comments: [],
+                shares: 23
+            }
+        ];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPosts();
+            
+            // Auto-resize textarea
+            const textarea = document.getElementById('postInput');
+            textarea.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = Math.min(this.scrollHeight, 200) + 'px';
+            });
+        });
+
+        function renderPosts() {
+            const container = document.getElementById('postsContainer');
+            container.innerHTML = posts.map(post => createPostHTML(post)).join('');
+        }
+
+        function createPostHTML(post) {
+            const likeClass = post.liked ? 'text-red-500' : 'text-gray-500 hover:text-red-500';
+            const likeIcon = post.liked ? 'fas' : 'far';
+            
+            return `
+                <article class="post-card bg-white rounded-2xl shadow-sm border border-mom-100 overflow-hidden" id="post-${post.id}">
+                    <div class="p-4">
+                        <!-- Header -->
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex gap-3">
+                                <img src="${post.avatar}" alt="${post.author}" class="w-12 h-12 rounded-full bg-gray-100 cursor-pointer hover:ring-2 hover:ring-mom-300 transition-all">
+                                <div>
+                                    <h3 class="font-bold text-gray-900 hover:text-mom-600 cursor-pointer transition-colors">${post.author}</h3>
+                                    <p class="text-sm text-gray-500">${post.handle} · ${post.timestamp}</p>
+                                </div>
+                            </div>
+                            <button class="text-gray-400 hover:text-gray-600 p-1 rounded-full hover:bg-gray-100 transition-colors">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </button>
+                        </div>
+
+                        <!-- Content -->
+                        <p class="text-gray-800 mb-3 leading-relaxed text-base">${formatContent(post.content)}</p>
+                        
+                        ${post.image ? `
+                            <div class="mb-3 rounded-xl overflow-hidden border border-gray-100">
+                                <img src="${post.image}" alt="Post image" class="w-full h-auto max-h-96 object-cover hover:scale-105 transition-transform duration-500 cursor-pointer">
+                            </div>
+                        ` : ''}
+
+                        <!-- Actions -->
+                        <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+                            <button onclick="toggleLike(${post.id})" class="flex items-center gap-2 ${likeClass} transition-colors group" id="like-btn-${post.id}">
+                                <div class="p-2 rounded-full group-hover:bg-red-50 transition-colors ${post.liked ? 'like-anim' : ''}">
+                                    <i class="${likeIcon} fa-heart text-lg ${post.liked ? 'fa-beat' : ''}"></i>
+                                </div>
+                                <span class="text-sm font-semibold" id="like-count-${post.id}">${post.likes}</span>
+                            </button>
+
+                            <button onclick="toggleComments(${post.id})" class="flex items-center gap-2 text-gray-500 hover:text-mom-600 transition-colors group">
+                                <div class="p-2 rounded-full group-hover:bg-mom-50 transition-colors">
+                                    <i class="far fa-comment text-lg"></i>
+                                </div>
+                                <span class="text-sm font-semibold">${post.comments.length}</span>
+                            </button>
+
+                            <button onclick="sharePost(${post.id})" class="flex items-center gap-2 text-gray-500 hover:text-green-600 transition-colors group">
+                                <div class="p-2 rounded-full group-hover:bg-green-50 transition-colors">
+                                    <i class="fas fa-share text-lg"></i>
+                                </div>
+                                <span class="text-sm font-semibold">${post.shares}</span>
+                            </button>
+
+                            <button class="flex items-center gap-2 text-gray-500 hover:text-mom-600 transition-colors group">
+                                <div class="p-2 rounded-full group-hover:bg-mom-50 transition-colors">
+                                    <i class="far fa-bookmark text-lg"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Comments Section -->
+                    <div id="comments-${post.id}" class="hidden bg-gray-50 border-t border-gray-100">
+                        <div class="p-4 space-y-3">
+                            ${post.comments.map(comment => `
+                                <div class="flex gap-3 comment-slide">
+                                    <div class="w-8 h-8 rounded-full bg-mom-200 flex items-center justify-center text-mom-700 font-bold text-sm flex-shrink-0">
+                                        ${comment.author.charAt(0)}
+                                    </div>
+                                    <div class="flex-1 bg-white rounded-2xl rounded-tl-none p-3 shadow-sm">
+                                        <div class="flex justify-between items-center mb-1">
+                                            <span class="font-semibold text-sm text-gray-900">${comment.author}</span>
+                                            <span class="text-xs text-gray-400">${comment.time}</span>
+                                        </div>
+                                        <p class="text-sm text-gray-700">${comment.content}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                            
+                            <!-- Add Comment -->
+                            <div class="flex gap-3 mt-3 pt-3 border-t border-gray-200">
+                                <img src="${currentUser.avatar}" class="w-8 h-8 rounded-full bg-gray-200">
+                                <div class="flex-1 flex gap-2">
+                                    <input type="text" id="comment-input-${post.id}" placeholder="Write a comment..." 
+                                        class="flex-1 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-mom-400 focus:ring-2 focus:ring-mom-100 transition-all"
+                                        onkeypress="if(event.key === 'Enter') addComment(${post.id})">
+                                    <button onclick="addComment(${post.id})" class="text-mom-500 hover:text-mom-600 p-2 transition-colors">
+                                        <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function formatContent(content) {
+            return content
+                .replace(/#(\w+)/g, '<span class="text-mom-600 font-semibold hover:underline cursor-pointer">#$1</span>')
+                .replace(/\n/g, '<br>');
+        }
+
+        function createPost() {
+            const input = document.getElementById('postInput');
+            const content = input.value.trim();
+            
+            if (!content) {
+                showToast('Please write something first!', 'error');
+                return;
+            }
+
+            const newPost = {
+                id: Date.now(),
+                author: currentUser.name,
+                handle: currentUser.handle,
+                avatar: currentUser.avatar,
+                content: content,
+                image: null,
+                timestamp: "Just now",
+                likes: 0,
+                liked: false,
+                comments: [],
+                shares: 0
+            };
+
+            posts.unshift(newPost);
+            renderPosts();
+            input.value = '';
+            input.style.height = 'auto';
+            showToast('Post shared successfully!');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleLike(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (post) {
+                post.liked = !post.liked;
+                post.likes += post.liked ? 1 : -1;
+                
+                // Re-render just this post's like section
+                const btn = document.getElementById(`like-btn-${postId}`);
+                const count = document.getElementById(`like-count-${postId}`);
+                const icon = btn.querySelector('i');
+                const div = btn.querySelector('div');
+                
+                if (post.liked) {
+                    btn.classList.remove('text-gray-500', 'hover:text-red-500');
+                    btn.classList.add('text-red-500');
+                    icon.classList.remove('far');
+                    icon.classList.add('fas', 'fa-beat');
+                    div.classList.add('like-anim');
+                    setTimeout(() => div.classList.remove('like-anim'), 400);
+                } else {
+                    btn.classList.add('text-gray-500', 'hover:text-red-500');
+                    btn.classList.remove('text-red-500');
+                    icon.classList.add('far');
+                    icon.classList.remove('fas', 'fa-beat');
+                }
+                count.textContent = post.likes;
+            }
+        }
+
+        function toggleComments(postId) {
+            const commentsSection = document.getElementById(`comments-${postId}`);
+            commentsSection.classList.toggle('hidden');
+            
+            if (!commentsSection.classList.contains('hidden')) {
+                setTimeout(() => {
+                    document.getElementById(`comment-input-${postId}`).focus();
+                }, 100);
+            }
+        }
+
+        function addComment(postId) {
+            const input = document.getElementById(`comment-input-${postId}`);
+            const content = input.value.trim();
+            
+            if (!content) return;
+
+            const post = posts.find(p => p.id === postId);
+            if (post) {
+                post.comments.push({
+                    author: currentUser.name,
+                    content: content,
+                    time: "Just now"
+                });
+                
+                // Re-render to show new comment
+                renderPosts();
+                // Keep comments open
+                setTimeout(() => {
+                    const section = document.getElementById(`comments-${postId}`);
+                    if (section) section.classList.remove('hidden');
+                }, 50);
+                
+                showToast('Comment added!');
+            }
+        }
+
+        function sharePost(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (post) {
+                post.shares++;
+                renderPosts();
+                showToast('Post shared to your profile!');
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            const icon = toast.querySelector('i');
+            
+            toastMessage.textContent = message;
+            
+            if (type === 'error') {
+                icon.className = 'fas fa-exclamation-circle text-red-400';
+            } else {
+                icon.className = 'fas fa-check-circle text-green-400';
+            }
+            
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 3000);
+        }
+
+        // Infinite scroll simulation
+        let loading = false;
+        window.addEventListener('scroll', () => {
+            if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 100 && !loading) {
+                loading = true;
+                setTimeout(() => {
+                    loading = false;
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>
